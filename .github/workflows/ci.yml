@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-shorts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/shorts-from-takes/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r ../requirements.txt pytest
+      - name: Run tests
+        run: python -m pytest test_build.py -v
+
+  test-video-to-articles:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/video-to-articles/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install pytest
+      - name: Run tests
+        run: python -m pytest test_verify_article.py -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ruff
+        run: pip install ruff
+      - name: Check code quality
+        run: ruff check skills/ --ignore=E501,E731 --target-version=py311
+      - name: Check formatting
+        run: ruff format skills/ --check --target-version=py311 || echo "Run 'ruff format skills/' to auto-fix"
