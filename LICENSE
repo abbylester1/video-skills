@@ -1,7 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Nidhi Singh — original skills
-Copyright (c) 2026 Abby Lester — enhancements, rebranding, and additional tooling
+Copyright (c) 2026 Nidhi Singh, Abby Lester
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Bundled fonts retain their own licenses:
-- Anton (SIL OFL 1.1) — Copyright 2010 The Anton Project Authors
-- Montserrat (SIL OFL 1.1) — Copyright 2011 The Montserrat Project Authors
-- Departure Mono (MIT) — Copyright 2024 Helena Zhang & Tobias Fried

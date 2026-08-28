@@ -122,7 +122,7 @@ This fork adds the following improvements to the original skills:
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE). Original skills by [Nidhi Singh](https://github.com/nidhi-singh02). Bundled fonts retain their own licenses (SIL OFL 1.1 / MIT).
+MIT License — see [LICENSE](LICENSE). Original skills by [Nidhi Singh](https://github.com/nidhi-singh02). Bundled fonts retain their own licenses — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ---
 
