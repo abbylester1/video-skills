@@ -31,7 +31,9 @@ import html as html_lib
 import re
 import sys
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path
+from typing import ClassVar
 
 EM = "—"
 CAMERA = "\U0001F4F7"
@@ -65,7 +67,7 @@ PATH_RE = re.compile(r"[\w./-]+\.(?:png|jpe?g|webp|gif)", re.IGNORECASE)
 
 class _HTMLText(HTMLParser):
     """Visible text of the html twin; skips script/style and the Copy-button chrome."""
-    SKIP = {"script", "style", "button"}
+    SKIP: ClassVar[set[str]] = {"script", "style", "button"}
 
     def __init__(self):
         super().__init__()
@@ -220,7 +222,7 @@ def main() -> int:
             in_stack = False
         if in_stack:
             stack_lines.add(n)
-    for (n1, a), (n2, b) in zip(zone, zone[1:]):
+    for (n1, a), (n2, b) in pairwise(zone):
         if n1 in stack_lines or n2 in stack_lines:
             continue
         if n2 != n1 + 1 or not a.strip() or not b.strip():

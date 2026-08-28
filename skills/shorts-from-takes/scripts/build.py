@@ -247,10 +247,15 @@ def measure_loudness(p: Path):
     r = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-i", str(p),
          "-af", f"loudnorm=I={LUFS_I}:TP={LUFS_TP}:LRA={LUFS_LRA}:print_format=json",
-         "-f", "null", "-"], capture_output=True, text=True)
+         "-f", "null", "-"], capture_output=True, text=True, check=False)
+    # check=False is deliberate: ffmpeg can exit nonzero for reasons
+    # unrelated to the loudnorm measurement (e.g. a benign warning on some
+    # inputs) while still writing usable stderr - inspect stderr regardless
+    # of the exit code, and let a missing/malformed JSON block degrade to
+    # None below rather than raising on the process's own exit status.
     try:
         return json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
-    except Exception:
+    except ValueError:  # covers rindex's "not found" and json.JSONDecodeError (a ValueError subclass)
         return None
 
 
@@ -303,7 +308,12 @@ def get_loudnorm(helpers_dir):
             sys.path.insert(0, hd)
             from render import apply_loudnorm_two_pass  # type: ignore
             return apply_loudnorm_two_pass
-        except Exception:
+        except ImportError:
+            # video-use's helpers aren't present at hd - fall back to the
+            # built-in implementation. A bare `except Exception` here would
+            # also swallow a real bug inside render.py itself (e.g. a
+            # NameError on import), silently degrading instead of
+            # surfacing it.
             pass
     return _local_loudnorm
 
@@ -544,12 +554,12 @@ def make_title(cfg, fonts_dir, out: Path):
     fpath = str(fonts_dir / cfg["captions"]["fontfile"])
     try:
         font = ImageFont.truetype(fpath, 84)
-    except Exception:
+    except OSError:
         # The bundled font should always load; if a custom fonts_dir is missing it,
         # degrade cross-platform (never a hardcoded OS font path — that breaks off macOS).
         try:
             font = ImageFont.truetype(str(fonts_dir / "Montserrat-Black.ttf"), 84)
-        except Exception:
+        except OSError:
             font = ImageFont.load_default()
     title = cfg["title"].upper()
     words = title.split(); lines, cur = [], ""

@@ -9,7 +9,7 @@ import pytest
 # ---- Prerequisite checks ----------------------------------------------------
 
 def test_check_prerequisites_ffmpeg_missing():
-    with patch("build.shutil.which", return_value=None) as mock_which:
+    with patch("build.shutil.which", return_value=None):
         with pytest.raises(SystemExit) as exc:
             build.check_prerequisites()
     assert "ffmpeg not found" in str(exc.value)
