@@ -52,15 +52,15 @@ GREET_RE = re.compile(
     r"chat|fam)\b"
     r"|^(?:good\s+(?:morning|afternoon|evening))\b"
     r"|^what'?s\s+up\b",
-    re.I | re.M)
-MARKER_RE = re.compile(r"\[" + CAMERA + r"(.*?)\]", re.S)
+    re.IGNORECASE | re.MULTILINE)
+MARKER_RE = re.compile(r"\[" + CAMERA + r"(.*?)\]", re.DOTALL)
 # "--" used as clause punctuation: word--word (no spaces) or fully-spaced word -- word.
 # Excludes --flags: a space *before* --word (e.g. "run --build") is a flag, not a dash,
 # so only the space-less word--word or the symmetric spaced form " -- " count. <!-- --> is
 # stripped in _prose_only before this runs.
 DASH_SUB_RE = re.compile(r"\w--\w")
-FIGURE_RE = re.compile(r"\[FIGURE:(.*?)\]", re.S | re.I)
-PATH_RE = re.compile(r"[\w./-]+\.(?:png|jpe?g|webp|gif)", re.I)
+FIGURE_RE = re.compile(r"\[FIGURE:(.*?)\]", re.DOTALL | re.IGNORECASE)
+PATH_RE = re.compile(r"[\w./-]+\.(?:png|jpe?g|webp|gif)", re.IGNORECASE)
 
 
 class _HTMLText(HTMLParser):
@@ -174,7 +174,7 @@ def main() -> int:
     #    alone, and so are fenced code blocks, URLs, and `inline code` spans — a literal
     #    — or word--word inside code or a link slug is legitimate, not a prose em dash.
     def _prose_only(line: str) -> str:
-        line = re.sub(r"<!--.*?-->", " ", line, flags=re.S)  # strip HTML comments
+        line = re.sub(r"<!--.*?-->", " ", line, flags=re.DOTALL)  # strip HTML comments
         line = re.sub(r"`[^`]*`", " ", line)              # strip `inline code`
         line = re.sub(r"https?://\S+", " ", line)         # strip URLs (slugs may have --)
         return line
@@ -264,7 +264,7 @@ def main() -> int:
     # platform extras
     if plat == "x":
         m = re.search(r"^[ \t]*(?:#{1,6}\s*)?1[.)]\s*LAUNCH POST[^\n]*\n(?:=+\n)?"
-                      r"(.*?)(?=^={4,}\s*$|^[ \t]*(?:#{1,6}\s*)?2[.)]\s|\Z)", text, re.S | re.M)
+                      r"(.*?)(?=^={4,}\s*$|^[ \t]*(?:#{1,6}\s*)?2[.)]\s|\Z)", text, re.DOTALL | re.MULTILINE)
         if m:
             # Keep only real payload lines: drop blank lines, pure separators
             # (----/====), and whole-line parenthetical scaffolding notes. Do NOT
@@ -301,9 +301,9 @@ def main() -> int:
             # www.example.io) not just http(s). Tolerate sentence enders like "e.g." / "etc."
             # by requiring a known TLD followed by a slash or a word boundary.
             has_link = bool(
-                re.search(r"https?://|www\.", post, re.I)
+                re.search(r"https?://|www\.", post, re.IGNORECASE)
                 or re.search(r"\b[\w-]+\.(?:com|io|dev|ai|net|org|co|app|sh|xyz|me|gg)"
-                             r"(?:/|\b)", post, re.I))
+                             r"(?:/|\b)", post, re.IGNORECASE))
             bad = weighted > 280 or n == 0 or has_link
             note = "" if weighted == n else " (%d codepoints)" % n
             (fails if bad else ok).append(

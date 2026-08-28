@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Comprehensive pytest suite for verify_article.py."""
 
-import sys
 import os
-import re
+import sys
 from pathlib import Path
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
-import verify_article
 from verify_article import (
-    main, _has_cjk, _norm, is_scaffold, payload_zones,
-    EM, CAMERA, GREET_RE, MARKER_RE, FIGURE_RE, PATH_RE,
+    CAMERA,
+    _has_cjk,
+    _norm,
+    is_scaffold,
+    main,
+    payload_zones,
 )
 
 SEP = "-" * 25        # payload zone opener (20+ dashes)

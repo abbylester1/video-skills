@@ -1,13 +1,10 @@
 import json
-import sys
 import subprocess
-from pathlib import Path
-from unittest.mock import ANY, MagicMock, patch
-
-import pytest
+import sys
+from unittest.mock import MagicMock, patch
 
 import build
-
+import pytest
 
 # ---- Prerequisite checks ----------------------------------------------------
 

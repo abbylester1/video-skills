@@ -24,7 +24,15 @@ Loudnorm uses video-use's helper if present (auto-resolves; inherits upstream fi
 otherwise a built-in 2-pass loudnorm — so this runs standalone with no external repo.
 """
 from __future__ import annotations
-import argparse, functools, json, os, re, shutil, subprocess, sys
+
+import argparse
+import functools
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 # ---- module-level progress --------------------------------------------------
@@ -311,7 +319,7 @@ ZSCALE_TONEMAP_CHAIN = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709
                         "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def ffmpeg_has_filter(name: str) -> bool:
     try:
         out = subprocess.run(["ffmpeg", "-hide_banner", "-filters"],
